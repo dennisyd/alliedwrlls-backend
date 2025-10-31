@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{siunitx}
+\sisetup{round-mode=places,round-precision=2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Purchase Order}}
+\rhead{PO $poNumber$}
+\rfoot{Page \thepage\ of \pageref{LastPage}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{Purchase Order}}\\[0.4cm]
+    {\Large $company.name$}\\
+    $company.address.line1$\\
+    $company.address.city$, $company.address.state$ $company.address.zip$\\
+    $if(company.phone)$$company.phone$$endif$
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{tabular}{p{0.45\linewidth} p{0.45\linewidth}}
+\textbf{PO Number}: $poNumber$ & \textbf{Issue Date}: $issueDate$ \\
+$if(dueDate)$\textbf{Due Date}: $dueDate$$endif$ & \textbf{Currency}: $currency$ \\
+\end{tabular}
+
+\vspace{0.6cm}
+
+\begin{tabular}{p{0.48\linewidth} p{0.48\linewidth}}
+\textbf{Vendor} & \textbf{Ship To} \\
+\midrule
+$vendor.name$ & $if(shipTo.name)$$shipTo.name$$endif$ \\
+$if(vendor.address)$$vendor.address.line1$$endif$ & $shipTo.line1$ \\
+$if(vendor.address)$$vendor.address.city$, $vendor.address.state$ $vendor.address.zip$$endif$ & $shipTo.city$, $shipTo.state$ $shipTo.zip$ \\
+$if(vendor.phone)$$vendor.phone$$endif$ & $if(shipTo.phone)$$shipTo.phone$$endif$ \\
+$if(vendor.email)$$vendor.email$$endif$ & $if(shipTo.email)$$shipTo.email$$endif$ \\
+\end{tabular}
+
+\vspace{0.6cm}
+
+$if(billTo)$
+\textbf{Bill To}\\
+$billTo.name$\\
+$billTo.line1$\\
+$billTo.city$, $billTo.state$ $billTo.zip$\\
+$if(billTo.phone)$$billTo.phone$$endif$\\
+$if(billTo.email)$$billTo.email$$endif$
+
+\vspace{0.6cm}
+$endif$
+
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{p{7cm} p{1.8cm} p{2.2cm} p{2.2cm}}
+\toprule
+Description & Qty & Unit Price & Line Total \\
+\midrule
+\endhead
+$for(lineItems)$
+$lineItems.description$ & $lineItems.quantity$ & \$ $lineItems.unitPrice$ & \$ $lineItems.lineTotal$ \\
+$endfor$
+\bottomrule
+\end{longtable}
+
+\vspace{0.4cm}
+
+\begin{tabular}{p{0.7\linewidth} p{0.25\linewidth}}
+Subtotal & \$ $totals.subTotal$ \\
+Discount & \$ $totals.discount$ \\
+Shipping & \$ $totals.shipping$ \\
+$for(totals.taxes)$
+$totals.taxes.name$ ($totals.taxes.rate$\%) & \$ $totals.taxes.amount$ \\
+$endfor$
+\textbf{Grand Total} & \textbf{\$ $totals.grandTotal$} \\
+\end{tabular}
+
+\vspace{0.6cm}
+
+$if(terms)$
+\textbf{Terms}\\
+$terms$
+
+\vspace{0.4cm}
+$endif$
+
+$if(notes)$
+\textbf{Notes}\\
+$notes$
+$endif$
+
+\end{document}
+$billTo.name$\\
+$billTo.line1$\\
+$billTo.city$, $billTo.state$ $billTo.zip$\\
+$billTo.name$\\
+$billTo.line1$\\
